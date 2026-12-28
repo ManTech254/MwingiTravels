@@ -167,9 +167,9 @@ function Home() {
               <h3>{service.title}</h3>
               <p>{service.description}</p>
 
-              <a href="/booking" className="service-link">
+              <Link to="/booking#booking-form" className="service-link">
                 Book Service <ArrowRight size={17} />
-              </a>
+              </Link>
             </div>
           ))}
         </div>

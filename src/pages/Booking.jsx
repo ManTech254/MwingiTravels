@@ -75,7 +75,7 @@ function Booking() {
       </section>
 
       {/* BOOKING CONTENT */}
-      <section className="booking-container">
+      <div className="booking-container" id="booking-form">
 
         <div className="booking-form-wrapper">
 
@@ -357,7 +357,7 @@ function Booking() {
 
         </aside>
 
-      </section>
+      </div>
     </main>
   );
 }

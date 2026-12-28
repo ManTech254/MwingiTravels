@@ -7,13 +7,24 @@ function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
+  
+  const goHome = () => {
+    closeMenu();
+
+    if (window.location.pathname === "/") {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+  };
 
   return (
     <header className="header">
       <div className="container nav-container">
 
         {/* BRAND LOGO */}
-        <Link to="/" className="brand" onClick={closeMenu}>
+        <Link to="/" className="brand" onClick={goHome}>
           <img
             src="/MT%20logo.jpeg"
             alt="Mwingi Travels"
@@ -34,7 +45,7 @@ function Navbar() {
         {/* NAVIGATION LINKS */}
         <nav className={menuOpen ? "nav-links active" : "nav-links"}>
 
-          <Link to="/" onClick={closeMenu}>
+          <Link to="/" onClick={goHome}>
             Home
           </Link>
 

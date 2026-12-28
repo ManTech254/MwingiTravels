@@ -1352,3 +1352,7 @@
     padding: 12px 15px;
   }
 }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
