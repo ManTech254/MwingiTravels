@@ -1,8 +1,6 @@
-
 import {
   MapPin,
   Clock,
-  CalendarDays,
   CarFront,
   Bike,
   KeyRound,
@@ -14,8 +12,9 @@ import {
   Star,
   Phone,
   Mail,
-  Navigation,
+  MessageCircle,
 } from "lucide-react";
+
 import { Link } from "react-router-dom";
 function Home() {
   const services = [
@@ -86,7 +85,7 @@ function Home() {
           </p>
 
           <div className="hero-actions">
-            <Link href="/booking" className="btn-primary">
+            <Link to="/booking" className="btn-primary">
               Book a Ride <ArrowRight size={19} />
             </Link>
 
@@ -140,9 +139,9 @@ function Home() {
           <h3>Book your next ride today.</h3>
         </div>
 
-        <a href="/booking" className="btn-primary">
+        <Link to="/booking" className="btn-primary">
           Book Now <ArrowRight size={18} />
-        </a>
+        </Link>
       </section>
 
       {/* SERVICES SECTION */}
@@ -167,7 +166,10 @@ function Home() {
               <h3>{service.title}</h3>
               <p>{service.description}</p>
 
-              <Link to="/booking#booking-form" className="service-link">
+              <Link
+                to={`/booking?service=${encodeURIComponent(service.title)}#booking-form`}
+                className="service-link"
+              >
                 Book Service <ArrowRight size={17} />
               </Link>
             </div>
@@ -248,12 +250,13 @@ function Home() {
             ))}
           </div>
 
-          <a href="/booking" className="btn-primary">
+          <Link to="/booking" className="btn-primary">
             Start Your Journey <ArrowRight size={18} />
-          </a>
-        </div>
+          </Link>
+                  </div>
       </section>
 
+      
       {/* CONTACT SECTION */}
       <section className="contact-section" id="contact">
         <div className="contact-content">
@@ -263,31 +266,52 @@ function Home() {
 
           <p>
             Have a question or need assistance with your booking?
-            Get in touch with Mwingi Travels today.
+            Get in touch with Mwingi Travels today. We're ready to help
+            make your journey comfortable and convenient.
           </p>
 
           <div className="contact-details">
-            <div>
-              <Phone size={20} />
-              <span>Call us for bookings</span>
-            </div>
 
-            <div>
+            <a href="tel:0740894482">
+              <Phone size={20} />
+              <div>
+                <strong>Call Us</strong>
+                <span>0740894482</span>
+              </div>
+            </a>
+
+            <a href="https://wa.me/254740894482" target="_blank" rel="noreferrer">
+              <MessageCircle size={20} />
+              <div>
+                <strong>WhatsApp</strong>
+                <span>Chat with us</span>
+              </div>
+            </a>
+
+            <a href="mailto:info@mwingitravels.com">
               <Mail size={20} />
-              <span>Email us for enquiries</span>
-            </div>
+              <div>
+                <strong>Email Us</strong>
+                <span>Send us an enquiry</span>
+              </div>
+            </a>
 
             <div>
               <MapPin size={20} />
-              <span>Mwingi, Kenya</span>
+              <div>
+                <strong>Our Location</strong>
+                <span>Mwingi, Kenya</span>
+              </div>
             </div>
+
           </div>
 
-          <a href="/booking" className="btn-primary">
+          <Link to="/booking" className="btn-primary">
             Book Your Ride <ArrowRight size={18} />
-          </a>
+          </Link>
         </div>
       </section>
+
 
     </main>
   );

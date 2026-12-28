@@ -1,23 +1,58 @@
 
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const location = useLocation();
+  const navigate = useNavigate();
+
   const closeMenu = () => setMenuOpen(false);
-  
-  const goHome = () => {
+
+  // Return to homepage top
+  const goHome = (e) => {
+    e.preventDefault();
     closeMenu();
 
-    if (window.location.pathname === "/") {
+    if (location.pathname === "/") {
       window.scrollTo({
         top: 0,
         behavior: "smooth",
       });
+    } else {
+      navigate("/");
     }
   };
+
+  // Navigate to homepage sections
+  const goToSection = (sectionId) => {
+    closeMenu();
+
+    if (location.pathname !== "/") {
+      navigate(`/#${sectionId}`);
+    } else {
+      document.getElementById(sectionId)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
+
+  // Handle navigation after homepage loads
+  useEffect(() => {
+    if (location.pathname === "/" && location.hash) {
+      const sectionId = location.hash.substring(1);
+
+      requestAnimationFrame(() => {
+        document.getElementById(sectionId)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    }
+  }, [location.pathname, location.hash]);
 
   return (
     <header className="header">
@@ -49,19 +84,31 @@ function Navbar() {
             Home
           </Link>
 
-          <a href="/#services" onClick={closeMenu}>
+          <a href="/#services" onClick={(e) => {
+            e.preventDefault();
+            goToSection("services");
+          }}>
             Our Services
           </a>
 
-          <a href="/#fares" onClick={closeMenu}>
+          <a href="/#fares" onClick={(e) => {
+            e.preventDefault();
+            goToSection("fares");
+          }}>
             Fare Estimates
           </a>
 
-          <a href="/#about" onClick={closeMenu}>
+          <a href="/#about" onClick={(e) => {
+            e.preventDefault();
+            goToSection("about");
+          }}>
             About Us
           </a>
 
-          <a href="/#contact" onClick={closeMenu}>
+          <a href="/#contact" onClick={(e) => {
+            e.preventDefault();
+            goToSection("contact");
+          }}>
             Contact
           </a>
 

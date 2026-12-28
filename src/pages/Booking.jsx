@@ -1,6 +1,6 @@
 
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import {
   MapPin,
   CalendarDays,
@@ -17,9 +17,23 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
+const validServices = [
+  "Taxi Services",
+  "Boda Boda",
+  "Car Hire",
+  "Delivery Services",
+];
+
 function Booking() {
+  const [searchParams] = useSearchParams();
+  const selectedService = searchParams.get("service");
+
+  const initialService = validServices.includes(selectedService)
+    ? selectedService
+    : "Taxi Services";
+
   const [formData, setFormData] = useState({
-    service: "Taxi Services",
+    service: initialService,
     pickup: "",
     destination: "",
     travelDate: "",
@@ -33,18 +47,28 @@ function Booking() {
 
   const [submitted, setSubmitted] = useState(false);
 
+  // Update selected service when arriving from the homepage
+  useEffect(() => {
+    if (validServices.includes(selectedService)) {
+      setFormData((prev) => ({
+        ...prev,
+        service: selectedService,
+      }));
+    }
+  }, [selectedService]);
+
+  // Handle form input changes
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setFormData((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
+
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
     setSubmitted(true);
-
     console.log("Booking Details:", formData);
   };
 
